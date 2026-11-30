@@ -656,8 +656,8 @@ int AudioExtn::a2dp_source_feature_init(bool is_feature_enabled)
 
         if (!(register_reconfig_cb = (register_reconfig_cb_t)dlsym(
             a2dp_bt_lib_source_handle, "register_reconfig_cb")) ) {
-            AHAL_ERR("dlsym failed");
-            goto feature_disabled;
+            AHAL_INFO("register_reconfig_cb not found in %s, skipping LE audio reconfig cb",
+                      BT_IPC_SOURCE_LIB_NAME);
         }
 
         if (a2dp_bt_lib_source_handle && register_reconfig_cb) {
