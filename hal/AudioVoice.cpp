@@ -472,6 +472,9 @@ int AudioVoice::RouteStream(const std::set<audio_devices_t>& rx_devices) {
     } else {
         // do device switch here
         for (int i = 0; i < max_voice_sessions_; i++) {
+             if (!IsCallActive(&voice_.session[i]))
+                 continue;
+
              {
                 /* already in call, and now if BLE is connected send metadata
                  * so that BLE can be configured for call and then switch to
@@ -545,6 +548,9 @@ int AudioVoice::UpdateCalls(voice_session_t *pSession) {
         session = &pSession[i];
         AHAL_DBG("cur_state=%d new_state=%d vsid=%x",
                  session->state.current_, session->state.new_, session->vsid);
+
+        if (session->state.new_ == session->state.current_)
+            continue;
 
         switch(session->state.new_)
         {
